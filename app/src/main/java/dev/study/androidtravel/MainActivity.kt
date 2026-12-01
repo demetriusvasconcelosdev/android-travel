@@ -31,5 +31,26 @@ class MainActivity : Activity() {
         }
         setContentView(ScrollView(this).apply { addView(page) })
         label("Minha viagem")
+
+        val prompts = listOf("Distância em km", "Consumo em km/L", "Preço por litro em R$")
+        val values = mutableListOf<Double>()
+        fun step() {
+            page.removeAllViews()
+            if (values.size == 3) {
+                val liters = values[0] / values[1]
+                label("Combustível estimado")
+                label("%.2f L  •  R$ %.2f".format(liters, liters * values[2]))
+                action("Recomeçar") { values.clear(); step() }
+                return
+            }
+            label("Etapa ${values.size + 1} de 3")
+            val value = field(prompts[values.size])
+            action("Continuar") {
+                val number = value.text.toString().replace(',', '.').toDoubleOrNull()
+                if (number == null || !number.isFinite() || number <= 0) value.error = "Informe um valor positivo"
+                else { values.add(number); step() }
+            }
+        }
+        action("Começar") { step() }
     }
 }
