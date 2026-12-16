@@ -1,13 +1,10 @@
 package dev.study.androidtravel
 
+import dev.study.androidtravel.domain.*
+
 import android.app.Activity
 import android.os.Bundle
 import android.widget.*
-import android.graphics.BitmapFactory
-import org.json.JSONArray
-import org.json.JSONObject
-import java.net.URL
-import java.net.URLEncoder
 
 class MainActivity : Activity() {
     private lateinit var page: LinearLayout
@@ -37,9 +34,9 @@ class MainActivity : Activity() {
         fun step() {
             page.removeAllViews()
             if (values.size == 3) {
-                val liters = values[0] / values[1]
+                val trip = Trip(values[0], values[1], values[2])
                 label("Combustível estimado")
-                label("%.2f L  •  R$ %.2f".format(liters, liters * values[2]))
+                label("%.2f L  •  R$ %.2f".format(trip.liters, trip.cost))
                 action("Recomeçar") { values.clear(); step() }
                 return
             }
